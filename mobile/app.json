@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "TailorFit",
+    "slug": "tailorfit",
+    "scheme": "tailorfit",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.dharnstudio.tailorfit",
+      "infoPlist": {
+        "NSCameraUsageDescription": "TailorFit uses the camera to take two photos so we can work out your measurements. Photos are deleted within 24 hours."
+      }
+    },
+    "android": {
+      "package": "com.dharnstudio.tailorfit",
+      "permissions": [
+        "CAMERA",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-camera",
+      [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "merchant.com.dharnstudio.tailorfit",
+          "enableGooglePay": true
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "11f1977d-f4c0-4674-b419-5fdb6e634ebd"
+      }
+    }
+  }
+}

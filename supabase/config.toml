@@ -1,0 +1,12 @@
+project_id = "tailorfit"
+
+# Stripe calls this endpoint without a Supabase JWT; it is protected by Stripe's signature instead.
+[functions.stripe-webhook]
+verify_jwt = false
+
+# Called by pg_cron with a shared secret header (see supabase/cron.sql).
+[functions.purge-scans]
+verify_jwt = false
+
+[functions.create-order]
+verify_jwt = true
