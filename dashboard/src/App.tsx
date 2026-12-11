@@ -20,7 +20,11 @@ export default function App() {
 
   useEffect(() => {
     if (!session) return setRole(null);
-    supabase.from('profiles').select('role').eq('id', session.user.id).single().then(({ data }) => setRole(data?.role ?? 'customer'));
+    // supabase.from('profiles').select('role').eq('id', session.user.id).single().then(({ data }) => setRole(data?.role ?? 'customer'));
+        supabase.from('profiles').select('role').eq('id', session.user.id).single().then(({ data, error }) => {
+      if (error) console.error('profile read failed', error);
+      setRole(data?.role ?? `customer (error: ${error?.message ?? 'none'})`);
+    });
   }, [session]);
 
   async function login(e: React.FormEvent) {
@@ -44,6 +48,7 @@ export default function App() {
     return (
       <div className="card login">
         <p>This account is not a designer account.</p>
+        <p className="muted">Signed in as: {session.user.email} | role read: {String(role)}</p>
         <button onClick={() => supabase.auth.signOut()}>Sign out</button>
       </div>
     );
